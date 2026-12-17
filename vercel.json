@@ -1,0 +1,7 @@
+{
+  "functions": { "api/index.js": { "includeFiles": "db/**" } },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index" },
+    { "source": "/((?!api/|assets/|images/).*)", "destination": "/index.html" }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "3pine-store",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "start": "node server/start.js",
+    "test": "node --test server/shop.test.js",
+    "test:e2e": "playwright test",
+    "admin:create": "node server/create-admin.js"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.3.16",
+    "@supabase/supabase-js": "2.113.0",
+    "express": "5.2.1",
+    "lucide-react": "0.546.0",
+    "pg": "8.23.1",
+    "postcss": "^8.4.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "tailwindcss": "3.4.17",
+    "vite": "6.4.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6"
+  }
+}

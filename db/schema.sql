@@ -1,0 +1,16 @@
+create table if not exists categories(id text primary key,name text not null unique);
+create table if not exists products(id text primary key,name text not null,category text not null references categories(id),note text not null,image text not null,active boolean default true);
+create table if not exists product_variants(id text primary key,product text references products(id),label text not null,price int not null check(price>0),original int not null check(original>=price));
+create table if not exists customers(id text primary key,email text,name text);
+create table if not exists sessions(token text primary key,customer text references customers(id),expires timestamptz not null);
+create table if not exists carts(id text primary key references customers(id));
+create table if not exists cart_items(cart text references carts(id),variant text references product_variants(id),quantity int check(quantity between 1 and 99),primary key(cart,variant));
+create table if not exists wishlists(customer text references customers(id),product text references products(id),primary key(customer,product));
+create table if not exists orders(id text primary key,customer text references customers(id),request_key text not null,delivery jsonb not null,total int not null,status text not null,method text not null,gateway text,created timestamptz default now(),unique(customer,request_key));
+create table if not exists order_items(id serial primary key,order_id text references orders(id),variant text references product_variants(id),name text not null,price int not null,quantity int not null);
+create table if not exists reviews(id serial primary key,customer text references customers(id),product text references products(id),name text not null,rating int check(rating between 1 and 5),body text not null,approved boolean default false);
+create table if not exists newsletter_subscribers(email text primary key,created timestamptz default now());
+create table if not exists discounts(id text primary key,percent int check(percent between 1 and 90),active boolean default true);
+create table if not exists banners(id text primary key,eyebrow text not null,title text not null,accent text not null,body text not null,image text not null,category text references categories(id));
+do $$ declare t text;begin foreach t in array array['categories','products','product_variants','customers','sessions','carts','cart_items','wishlists','orders','order_items','reviews','newsletter_subscribers','discounts','banners'] loop execute format('alter table %I enable row level security',t);end loop;end $$;
+create unique index if not exists orders_gateway_unique on orders(gateway) where gateway is not null;
