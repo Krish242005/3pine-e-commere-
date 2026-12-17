@@ -2,9 +2,52 @@
 
 A responsive botanical home-fragrance shop built with React, Vite, Tailwind CSS and an Express API. The local edition persists PostgreSQL data with PGlite. The hosted configuration uses Supabase PostgreSQL, Auth and Storage, with optional Razorpay online payments.
 
-## Run locally
+## Requirements
 
-Use Node 22.13 or later. Run `npm ci`, then `npm run dev`. Open the local URL printed by Vite. The first request initialises the catalogue and creates the local database in `.data/`. Local accounts support email and password. Guest orders, saved products and the bag follow the browser session. Signing in associates the guest shopping activity with the account.
+- **Node.js `22.13` or later** (includes `npm`)
+- **Git** (to clone the repository from GitHub)
+- **Google Chrome** (optional, required only for `npm run test:e2e`)
+- **No external database or `.env` file is required for local mode** — the app uses embedded PGlite in `.data/`, local email/password accounts, and Cash on Delivery checkout by default.
+
+## Libraries used
+
+**Runtime dependencies**
+- `react` (`19.2.8`), `react-dom` (`19.2.8`) — Frontend UI
+- `vite` (`6.4.3`) — Development server (with `/api` middleware) and production bundler
+- `express` (`5.2.1`) — Backend REST API (`/api`)
+- `@electric-sql/pglite` (`0.3.16`) — Embedded local PostgreSQL persistence
+- `pg` (`8.23.1`) — PostgreSQL client pool (when `DATABASE_URL` is configured)
+- `@supabase/supabase-js` (`2.113.0`) — Hosted Supabase Auth and Storage client
+- `tailwindcss` (`3.4.17`), `postcss` (`^8.4.0`) — Styling and CSS build pipeline
+- `lucide-react` (`0.546.0`) — UI icons
+
+**Development dependencies**
+- `@playwright/test` (`^1.66.0`) — End-to-end browser tests
+- `prettier` (`^3.10.3`) — Code formatting
+- `sharp` (`^0.35.6`) — Image processing
+
+## Run locally from GitHub
+
+1. Clone the repository and move into the project directory:
+
+   ```bash
+   git clone <your-github-repo-url>
+   cd <repo-folder>
+   ```
+
+2. Install dependencies:
+
+   ```bash
+   npm ci
+   ```
+
+3. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+Open the local URL printed by Vite. The first request initialises the catalogue and creates the local database in `.data/`. Local accounts support email and password. Guest orders, saved products and the bag follow the browser session. Signing in associates the guest shopping activity with the account.
 
 Stop the local server before provisioning an administrator. Run `npm run admin:create -- owner@example.com` with a new email address. The command prints a generated password once. Restart the server, sign in from the account icon, and choose **Store dashboard**. Administrators can manage products, variant prices, categories, promotions, banners, order statuses and review publication. Removing a product archives it to preserve order history.
 
